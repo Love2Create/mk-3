@@ -284,6 +284,9 @@ body {
   display: none;
 }
 
+#carton-container .mobile-marker {
+  display: none;
+}
 
 
 @media (max-width: 1024px) {
@@ -293,17 +296,24 @@ body {
 
 @media (max-width: 768px) {
   /* phone */
-  .marker button {
+  #overlay .marker .marker-conent {
+      display: none;
+  }
+  #carton-container .item-open ~ .mobile-marker{
+    display: block;
+    position: absolute;
+  }
+  #carton-container .mobile-marker button {
       width: 2.5rem;
       height: 2.5rem;
       font-size: 2.5rem;
   }
-  #overlay .marker .marker-conent {
+  #carton-container .mobile-marker {
       position: absolute;
       width: 14rem;
       height: auto;
-      top: 0;
-      left: 12.5rem;
+      top: 50%;
+      left: 50%;
       transform: translate(-50%, -50%);
       pointer-events: all;
       z-index: 10;
@@ -313,7 +323,7 @@ body {
       padding: 5rem 2rem;
     }
   
-    #overlay .marker .marker-conent .close {
+  #carton-container .mobile-marker .close {
       display: block;
       width: 1.7rem;
       height: 1.7rem;
@@ -329,13 +339,13 @@ body {
       right: 1rem;
     }
   
-    #overlay .marker .marker-conent h2 {
+    #carton-container .mobile-marker h2 {
       font-size: 1.75rem;
       text-align: center;
       text-wrap: balance;
     }
   
-    #overlay .marker .marker-conent p {
+    #carton-container .mobile-marker p {
       font-size: 1.25rem;
       text-align: center;
       text-wrap: balance;

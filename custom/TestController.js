@@ -10,6 +10,12 @@ export default class TestController extends ENGINE.BaseController{
     }
 
     init () {
+        const cartonContainer = document.querySelector('#carton-container');
+        const mobileMarker = document.createElement('div');
+        mobileMarker.setAttribute('class', 'mobile-marker');
+        cartonContainer.append(mobileMarker);
+        
+
         this.markers = [];
         const mat = ENGINE.basicColorMaterial('cc0000');
         // const box = this.environment.createBox({ type: ENGINE.ShapeTypes.BOX, position: {x: 0, y: 0, z: -5}, size: { x: 2, y: 2, z: 2 }, material: mat });
@@ -109,6 +115,13 @@ export default class TestController extends ENGINE.BaseController{
                 
                 e.target.classList.add('active');
                 btn.setAttribute('aria-label', 'hot-spot-close');
+                console.log(btn.parentNode);
+                document.querySelector('#carton-container .mobile-marker').innerHTML = btn.parentNode.querySelector('.marker-conent').innerHTML;
+                document.querySelector('#carton-container .mobile-marker .close').addEventListener('click', (_e) => {
+                    e.target.classList.remove('active');
+                    btn.setAttribute('aria-label', 'hot-spot-open');
+                    document.querySelector('#cartonApp').classList.remove('item-open');
+                });
             }
         });
 
@@ -123,7 +136,6 @@ export default class TestController extends ENGINE.BaseController{
         const content = document.createElement('div');
         content.setAttribute('class', 'marker-conent');
         content.innerHTML = `<h2>${headline}</h2><p>${text}</p><a class="close" aria-label="close">x</a>`;
-
         el.append(content);
 
         overlay.append(el);
@@ -135,7 +147,6 @@ export default class TestController extends ENGINE.BaseController{
             e.target.parentNode.parentNode.querySelector('button').classList.remove('active');
             document.querySelector('#cartonApp').classList.remove('item-open');
         });
-
     }
 
 }
