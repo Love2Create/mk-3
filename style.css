@@ -49,8 +49,8 @@ body {
 }
 
 .marker button {
-  width: 2.86rem;
-  height: 2.86rem;
+  width: 2.3rem;
+  height: 2.3rem;
   transform: translate(-50%, -50%);
   position: absolute;
   z-index: 1;
@@ -66,7 +66,7 @@ body {
   border: 0.29rem solid white;
   /* border-color: white; */
   color: #ffffff;
-  font-size: 2.86rem;
+  font-size: 2rem;
   font-family:  antique-olive,sans-serif;
   font-weight: 800;
   box-shadow: 0 0 0.21rem 0.21rem rgba(0, 0, 0, .2);
@@ -109,10 +109,6 @@ body {
   border-radius: 0.57rem;
   min-width: 10rem;
   box-shadow: 0rem 0.14rem 0.3rem 0.3rem rgba(0, 0, 0, 0.15);
-}
-
-.marker button.active + .marker-conent {
-  display: block;
 }
 
 .marker .marker-conent h2 {
@@ -284,31 +280,113 @@ body {
   display: none;
 }
 
-#carton-container .mobile-marker {
+
+
+
+
+
+
+/* MOBILE MARKER START */
+#carton-container .mobile-marker{
   display: none;
 }
 
-
-@media (max-width: 1024px) {
-  /* tablet */
-
+#carton-container .item-open~.mobile-marker {
+  display: block;
+  position: absolute;
 }
 
-@media (max-width: 768px) {
-  /* phone */
+#carton-container .mobile-marker button {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 2.5rem;
+}
+
+#carton-container .mobile-marker {
+  position: absolute;
+  width: 14rem;
+  height: auto;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: all;
+  z-index: 10;
+  min-width: unset;
+  max-width: unset;
+  margin: 0;
+  padding: 5rem 2rem;
+  background-color: #ffffff;
+  box-shadow: 0 0 0.35rem 0.35rem rgba(0, 0, 0, .15);
+  border-radius: 0.5rem;
+}
+
+#carton-container .mobile-marker .close {
+  display: block;
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0.125rem;
+  font-family: antique-olive, sans-serif;
+  font-weight: 500;
+  font-size: 1.4rem;
+  text-align: center;
+  color: #767676;
+  border: 0.2rem solid #767676;
+  border-radius: 50%;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+}
+
+#carton-container .mobile-marker h2 {
+  font-size: 1.75rem;
+  text-align: center;
+  text-wrap: balance;
+  color: #317d5e;
+  margin-bottom: 0.1rem;
+}
+
+#carton-container .mobile-marker p {
+  font-size: 1.25rem;
+  text-align: center;
+  text-wrap: balance;
+  margin-top: 0.5rem;
+}
+
+#cartonApp.is-big.item-open::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-color: transparent;
+  z-index: 9;
+  backdrop-filter: blur(.2rem);
+}
+
+
+
+/* ---- tablet ----------- */
+@media (min-width: 768px) {
+
+
+  
   #overlay .marker .marker-conent {
       display: none;
-  }
-  #carton-container .item-open ~ .mobile-marker{
-    display: block;
-    position: absolute;
-  }
-  #carton-container .mobile-marker button {
+    }
+  
+    #carton-container .item-open~.mobile-marker {
+      display: block;
+      position: absolute;
+      /* background-color: green; */
+    }
+  
+    #carton-container .mobile-marker button {
       width: 2.5rem;
       height: 2.5rem;
-      font-size: 2.5rem;
-  }
-  #carton-container .mobile-marker {
+      font-size: 2rem;
+    }
+  
+    #carton-container .mobile-marker {
       position: absolute;
       width: 14rem;
       height: auto;
@@ -321,16 +399,20 @@ body {
       max-width: unset;
       margin: 0;
       padding: 5rem 2rem;
+      background-color: #ffffff;
+      box-shadow: 0 0 0.35rem 0.35rem rgba(0, 0, 0, .15);
+      border-radius: 0.5rem;
     }
   
-  #carton-container .mobile-marker .close {
+    #carton-container .mobile-marker .close {
       display: block;
       width: 1.7rem;
       height: 1.7rem;
       padding: 0.125rem;
       font-family: antique-olive, sans-serif;
       font-weight: 500;
-      font-size: 1.3rem;
+      font-size: 1.4rem;
+      text-align: center;
       color: #767676;
       border: 0.2rem solid #767676;
       border-radius: 50%;
@@ -343,12 +425,15 @@ body {
       font-size: 1.75rem;
       text-align: center;
       text-wrap: balance;
+      color: #317d5e;
+      margin-bottom: 0.1rem;
     }
   
     #carton-container .mobile-marker p {
       font-size: 1.25rem;
       text-align: center;
       text-wrap: balance;
+      margin-top: 0.5rem;
     }
   
     #cartonApp.is-big.item-open::after {
@@ -361,4 +446,25 @@ body {
       z-index: 9;
       backdrop-filter: blur(.2rem);
     }
+}
+
+/* ---- desktop ----------- */
+@media (min-width: 1024px) {
+  #carton-container .mobile-marker {
+    display: none !important;
+  }
+  #cartonApp.is-big.item-open::after {
+    content: unset;
+    display: none;
+  }
+  .marker button.active+.marker-conent {
+    display: block !important;
+  }
+  #cartonApp,
+  #cartonApp canvas,
+  #carton-container,
+  #cartonApp.is-big.item-open::after {
+    width: 25rem !important;
+    height: 35rem !important;
+  }
 }
